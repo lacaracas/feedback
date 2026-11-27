@@ -18,9 +18,43 @@ a{color:#231F20}a:hover{color:#000}
 .mono{margin:0;font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid #231F20}
 nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:16px;padding-bottom:16px}
-.nav-links{display:flex;gap:28px;align-items:center}
-.nav-links a.lnk{text-decoration:none;font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.nav-links a.lnk:hover{text-decoration:underline}
+.nav-links{display:flex;gap:16px;align-items:center}
+
+/* --- ESTILO DE BOTÓN NUEVO PARA LOS ENLACES --- */
+.nav-links a.lnk{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 2px solid #231F20;
+  background: #fff;
+  color: #231F20;
+  text-decoration: none;
+  font-family: 'Martian Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background .15s, color .15s;
+}
+
+/* Efecto al pasar el mouse por encima (Estilo inverso tipo IDC) */
+.nav-links a.lnk:hover{
+  text-decoration: none;
+  background: #231F20;
+  color: #fff;
+}
+
+/* Identificadores únicos opcionales si necesitas darles estilos diferentes en el futuro */
+#btn-programas {
+  /* Estilos específicos para programas si lo deseas */
+}
+#btn-preguntas {
+  /* Estilos específicos para preguntas si lo deseas */
+}
+/* ---------------------------------------------- */
+
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:#231F20;color:#fff;text-decoration:none;font-weight:600;font-size:15px;transition:background .15s}
 .btn:hover{background:#000;color:#FFFE00}
 .hero{padding-top:96px;padding-bottom:72px;display:flex;flex-direction:column;gap:28px}
@@ -52,8 +86,10 @@ details p{margin:14px 0 0;font-size:18px;line-height:1.5}
 footer{background:#FFFE00}
 footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
 footer a{font-family:'Martian Mono',monospace;font-size:13px}
+
 @media (max-width:720px){
 .wrap{padding-left:20px;padding-right:20px}
+/* Se mantiene oculto en móviles como estaba configurado originalmente */
 .nav-links a.lnk{display:none}
 .hero h1{font-size:48px}
 .faq h2{font-size:38px}
@@ -67,23 +103,54 @@ footer a{font-family:'Martian Mono',monospace;font-size:13px}
 <header>
 <nav class="wrap" aria-label="Navegación principal">
 <a href="#inicio" aria-label="Instituto de Diseño de Caracas, ir al inicio" style="display:flex;align-items:center"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjM1LjQ0IDYwMCI+CiAgPGc+CiAgICA8Zz4KICAgICAgPGc+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSI0MDQ0LjA2IDQuMyA0MDQ0LjA2IDM5OC41NiA0MjQxLjE2IDIwMS40NiA0NDM4LjMgMjAxLjQ2IDQ0MzguMyAxNDIuMyA0NjM1LjQ0IDE0Mi4zIDQ2MzUuNDQgNjMuNDQgNDQzOC4zIDYzLjQ0IDQ0MzguMyA0LjMgNDA0NC4wNiA0LjMiPjwvcG9seWdvbj4KICAgICAgICA8cG9seWdvbiBwb2ludHM9IjQwNDQuMDYgNTk1LjcgNDI0MS4xNiA1OTUuNyA0MDQ0LjA2IDM5OC41NiA0MDQ0LjA2IDU5NS43Ij48L3BvbHlnb24+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSI0MjQxLjE2IDM5OC41NiA0NDM4LjMyIDU5NS43IDQ2MzUuNDQgNTk1LjcgNDYzNS40NCAzOTguNTYgNDQzOC4zMiAzOTguNTYgNDMzOS43NCAzMDAgNDI0MS4xNiAzOTguNTYiPjwvcG9seWdvbj4KICAgICAgPC9nPgogICAgICA8Zz4KICAgICAgICA8cG9seWdvbiBwb2ludHM9IjAgNC4zIDAgNTMuNDQgNDkuMTIgNTMuNDQgNDkuMTIgMjcwLjQyIDk4LjI4IDI3MC40MiA5OC4yOCA0LjMgMCA0LjMiPjwvcG9seWdvbj4KICAgICAgICA8cmVjdCB4PSI5MDcuNiIgeT0iNC4zIiB3aWR0aD0iNDkuMTQiIGhlaWdodD0iMjY2LjEyIj48L3JlY3Q+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSI2NDUuMTQgNC4zIDY0NS4xNCA1My40NCA3MzIuMSA1My40NCA3MzIuMSAyNzAuNDIgNzgxLjI0IDI3MC40MiA3ODEuMjQgNTMuNDQgODY4LjIgNTMuNDQgODY4LjIgNC4zIDY0NS4xNCA0LjMiPjwvcG9seWdvbj4KICAgICAgICA8cGF0aCBkPSJNMTQ0MC41NiwxNTkuMmMwLDM2LjY2LTI5Ljc0LDY2LjM4LTY2LjQsNjYuMzhzLTY2LjM4LTI5LjcyLTY2LjM4LTY2LjM4VjQuM2gtNDkuMTZ2MTU0Ljg4YzAsNjMuODIwLDUxLjc0LDExNS41NDAsMTE1LjU0LDExNS41NDBzMTE1LjU0LTUxLjcyLDExNS41NC0xMTUuNTRWNC4zaC00OS4xNHYxNTQuOVoiPjwvcGF0aD4KICAgICAgICA8cG9seWdvbiBwb2ludHM9Ijk5Ni4xNiA0LjMgOTk2LjE2IDUzLjQ0IDEwODMuMTIgNTMuNDQgMTA4My4xMiAyNzAuNDIgMTEzMi4yNiAyNzAuNDIgMTEzMi4yNiA1My40NCAxMjE5LjIyIDUzLjQ0IDEyMTkuMjIgNC4zIDk5Ni4xNiA0LjMiPjwvcG9seWdvbj4KICAgICAgICA8cG9seWdvbiBwb2ludHM9IjE1MjkuMSA0LjMgMTUyOS4xIDUzLjQ0IDE2MTYuMDYgNTMuNDQgMTYxNi4wNiAyNzAuNDQgMTY2NS4yMiAyNzAuNDQgMTY2NS4yMiA1My40NCAxNzUyLjE4IDUzLjQ0IDE3NTIuMTggNC4zIDE1MjkuMSA0LjMiPjwvcG9seWdvbj4KICAgICAgICA8cGF0aCBkPSJNMjA5NC43MiwyNDUuODZWMjguODhoNzkuODJjNTUuMywwLDEwMC4xMiw0NC44MiwxMDAuMTIsMTAwLjEydjE2Ljc2YzAsNTUuMjgtNDQuODIsMTAwLjEyLTEwMC4xMiwxMDAuMTJoLTc5Ljgydi0uMDJaTTIzMDEuNTYsMTQ1LjR2LTE2LjA2YzAtNjkuMDQtNTUuOTgtMTI1LjAyLTEyNS4wMi0xMjUuMDJoLTEwNi40djI2Ni4xaDEwNi40YzY5LjA2LDAsMTI1LjAyLTU1Ljk2LDEyNS4wMi0xMjUuMDIiPjwvcGF0aD4KICAgICAgICA8cmVjdCB4PSIyODI0LjI2IiB5PSI0LjMiIHdpZHRoPSI0OS4xNCIgaGVpZ2h0PSIyNjYuMTIiPjwvcmVjdD4KICAgICAgICA8cGF0aCBkPSJNMjUzOS4zNCwzODkuMThsMzcuMTYsOTAuMTRoLTc0LjM0bDM3LjE2LTkwLjE0aC4wMlpNMjUxNC43NiwzMjkuNThsLTEwOS43LDI2Ni4xMmg0OS4xNmwyOS4xOC03MC44NGgxMTEuODhsMjkuMiw3MC44NGg0OS4xNGwtMTA5LjcyLTI2Ni4xMmgtNDkuMTQsMFoiPjwvcGF0aD4KICAgICAgICA8cGF0aCBkPSJNMzA1NS40NiwzODkuMThsMzcuMTYsOTAuMTRoLTc0LjMybDM3LjE2LTkwLjE0aDBaTTMwMzAuODgsMzI5LjU4bC0xMDkuNzIsMjY2LjEyaDQ5LjE2bDI5LjE4LTcwLjg0aDExMS44NmwyOS4yMiw3MC44NGg0OS4xNGwtMTA5LjctMjY2LjEyaC00OS4xNFoiPjwvcGF0aD4KICAgICAgICA8cGF0aCBkPSJNMzU3MiwzODkuMThsMzcuMTYsOTAuMTRoLTc0LjM0bDM3LjE2LTkwLjE0aC4wMlpNMzU0Ny40MiwzMjkuNThsLTEwOS43MiwyNjYuMTJoNDkuMTZsMjkuMTgtNzAuODRoMTExLjg4bDI5LjIsNzAuODRoNDkuMTRsLTEwOS43LTI2Ni4xMmgtNDkuMTQsMFoiPjwvcGF0aD4KICAgICAgICA8cGF0aCBkPSJNMjgwOC40OCw0NTQuMDhoLTY1Ljd2LTc1LjM2aDY1LjdjMTIuNDgsMCw1OC4yOC02LjIsNTguMjgsMzcuNjgsMCwyOS4zOC0yMC41MiwzNi4zMi0zNy44NCwzNy42OC04LjU0LjY4LTE2LjMyMCwwLTIwLjQyMCwwTTI4NjcuOTQsNDk0LjA2YzI3LjIyLTE0LjksNDUuNjQtNDMuNjIsNDUuNjQtNzYuNTgsMC00OC4zLTM5LjU2LTg3LjQ0LTg4LjM4LTg3LjQ0bC0xNi43Mi0uNDhoLTExNC44MnYyNjYuMTRoNDkuMTJ2LTkyLjQ2bDc1Ljk4LS4wNCw0My41Niw5Mi41aDU2LjI0bC01MC42NC0xMDEuNjRoLjAyWiI+PC9wYXRoPgogICAgICAgIDxwb2x5Z29uIHBvaW50cz0iMzE2Mi40NiA0LjMgMzE2Mi40NiA1My40NCAzMTYyLjQ2IDExMi44IDMxNjIuNDYgMTYxLjk0IDMxNjIuNDYgMjIxLjI4IDMxNjIuNDYgMjcwLjQyIDMzNjUgMjcwLjQyIDMzNjUgMjIxLjI4IDMyMTEuNiAyMjEuMjggMzIxMS42IDE2MS45NCAzMzY1IDE2MS45NCAzMzY1IDExMi44IDMyMTEuNiAxMTIuOCAzMjExLjYgNTMuNDQgMzM2NSA1My40NCAzMzY1IDQuMyAzMTYyLjQ2IDQuMyI+PC9wb2x5Z29uPgogICAgICAgIDxwb2x5Z29uIHBvaW50cz0iMzIxLjc4IDQuMyAzMjEuNzggMTg5Ljk4IDE4Ni44MiA0LjMgMTM3LjY4IDQuMyAxMzcuNjggMjcwLjQyIDE4Ni44MiAyNzAuNDIgMTg2LjgyIDgwLjk4IDMyMS43OCAyNzAuNDIgMzcwLjkyIDI3MC40MiAzNzAuOTIgNC4zIDMyMS43OCA0LjMiPjwvcG9seWdvbj4KICAgICAgICA8cGF0aCBkPSJNMTk4OC41MiwxMzguNjJjMCw0OC4wNC0zOC45NCw4Ni45Ni04Ni45OCw4Ni45NnMtODYuOTQtMzguOTItODYuOTQtODYuOTZ2LTIuNTJjMC00OC4wNCwzOC45Mi04Ni45Niw4Ni45NC04Ni45NnM4Ni45OCwzOC45Miw4Ni45OCw4Ni45NnYyLjUyWk0yMDM3LjY2LDEzOC42MnYtMi41MkMyMDM3LjY2LDYwLjk0LDE5NzYuNzQsMCwxOTAxLjU2LDBzLTEzNi4xLDYwLjk0LTEzNi4xLDEzNi4xdjIuNTJjMCw3NS4xNiw2MC45NCwxMzYuMSwxMzYuMSwxMzYuMXMxMzYuMTItNjAuOTQsMTM2LjEyLTEzNi4xIj48L3BhdGg+CiAgICAgICAgPHBhdGggZD0iTTM4OTYuMzQsMTM4LjYyYzAsNDguMDQtMzguOTQsODYuOTYtODYuOTYsODYuOTZzLTg2Ljk2LTM4LjkyLTg2Ljk2LTg2Ljk2di0yLjUyYzAtNDguMDIwLDM4LjkyLTg2Ljk2LDg2Ljk2LTg2Ljk2czg2Ljk2LDM4Ljk0LDg2Ljk2LDg2Ljk2djIuNTJaTTM4MDkuMzgsMGgwQzM3MzQuMjIsMCwzNjczLjI2LDYwLjk0LDM2NzMuMjYsMTM2LjF2Mi41MmMwLDc1LjE2LDYwLjk0LDEzNi4xMiwxMzYuMTIsMTM2LjEyczEzNi4xLTYwLjk0LDEzNi4xLTEzNi4xMnYtMi41MmMwLTc1LjE2LTYwLjk0LTEzNi4xLTEzNi4xLTEzNi4xIj48L3BhdGg+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSIzNTIxLjA0IDQuMyAzNTIxLjA0IDUzLjQ0IDM1ODguNSA1My40NCAzNTg4LjUgMTg5Ljk4IDM0NTMuNTYgNC4zIDM0MDQuNCA0LjMgMzQwNC40IDI3MC40MiAzNDUzLjU2IDI3MC40MiAzNDUzLjU2IDgwLjk4IDM1ODguNSAyNzAuNDIgMzYzNy42NiAyNzAuNDIgMzYzNy42NiA0LjMgMzUyMS4wNCA0LjMiPjwvcG9seWdvbj4KICAgICAgICA8cGF0aCBkPSJNNTI2LDExMy4xYy0zOS4zMi05Ljk4LTYxLjcyLTEzLjQyLTY3LjAyLTMwLjctNS44NC0xOS4wNCwxNC40Ni0zNS45LDM3LjA4LTM1LjksMjEuMzIsMCw0Ni43Mi0yLjcsNjEuNyw5LjI0LDE1LDExLjk0LDE4LjA0LDI3LjQyLDE4LjA0LDM0LjU0aDQ3Ljc2UzYyNS4zOCwxLDUxMC45NCwxYy04OS41OCwwLTk3LjU0LDYwLjY2LTk4LjY2LDcxLjE4LS43LDYuNDgtMy4wOCwyNi4yMiwxMi43Niw0NC44OCwxMi42LDE0Ljg0LDM2LjMyLDI4LjI0LDg3LjQ4LDM5LjQsMzkuMzIsOS45OCw2My4zMiwxNS42Niw2OC42LDMyLjk0LDUuODQsMTkuMDQtMTcuMjYsMzYuNzgtMzkuNzYsMzguNy0yMy4yLDEuOTYtNTMuODYuNTgtNzEuNy0xMi42Ni0xNS4zOC0xMS40NC0xNy45LTI4Ljc0LTE3LjktMzcuMmgtNDguNTRzNC43Miw5Ni44MiwxMTMuODIsOTYuODJjMTcuNSwwLDM1LjItMS42Miw1Mi4wNC02LjYyLDExLjY4LTMuNDYsMjIuOTYtOC42NCwzMi41OC0xNi4xOCw3LjEtNS41OCwxMy4xOC0xMi40MiwxNy43LTIwLjI0LDguNjYtMTUuMDIsMTEuMjQtMzMuNTYsOC4zOC01MC41NC0uODItNC44OC0yLjE0LTkuMzYtNC4xNi0xMy44NC04Ljg0LTE5LjQyLTMyLjUyLTQwLjY0LTk3LjU0LTU0LjU2Ij48L3BhdGg+CiAgICAgICAgPHBhdGggZD0iTTI3NDYuNTIsMTM3LjM2YzAsNDYuMzYtMzcuNTgsODMuOTItODMuOTIsODMuOTJoLTU0LjRWNTMuNDRoNTQuNGM0Ni4zNiwwLDgzLjkyLDM3LjU2LDgzLjkyLDgzLjkyTTI3OTUuNjYsMTQ3LjI4di0xOS44NGMwLTY4LjAyLTU1LjE0LTEyMy4xNC0xMjMuMTQtMTIzLjE0aC0xMTMuNDh2MjY2LjEyaDExMy40OGM2OC4wMiwwLDEyMy4xNC01NS4xMiwxMjMuMTQtMTIzLjE0Ij48L3BhdGg+CiAgICAgICAgPHBhdGggZD0iTTIzNjAsNTAyLjZjLTE5LjY0LDU5LjI4LTg1LjM0LDQ5LjY2LTg1LjM0LDQ5LjY2LTQ3LjQtNi4xNi03MC4yLTQwLjE0LTcwLjItODkuNjRzMjIuOC04My40Niw3MC4yLTg5LjY0YzAsMCw2NS42OC05LjYyLDg1LjM0LDQ5LjY2aDQ3LjY0Yy0xNi4wNi01Ni02NS05Ni43NC0xMjIuODgtOTYuNzQtNzQuNDYsMC0xMjguNDYsNjEuMi0xMjguNDYsMTM2LjcyczUyLjg4LDEzNi43MiwxMjguNDYsMTM2LjcyYzU3Ljg4LDAsMTA2LjgyLTQwLjcyLDEyMi44OC05Ni43NGgtNDcuNjRaIj48L3BhdGg+CiAgICAgICAgPHBhdGggZD0iTTMzMDQuMSwzNzIuNThzNjYtOS42Niw4NS43Miw0OS45aDQ3Ljg4Yy0xNi4xNC01Ni4yOC02NS4zMi05Ny4yMi0xMjMuNDYtOTcuMjItNzQuOCwwLTEyOS4wNiw2MS41LTEyOS4wNiwxMzcuMzZzNTMuMTIsMTM3LjM4LDEyOS4wNiwxMzcuMzhjNTguMTYsMCwxMDcuMy00MC45MiwxMjMuNDYtOTcuMmgtNDcuODhjLTE5LjcyLDU5LjU2LTg1LjcyLDQ5LjktODUuNzIsNDkuOS00Ny42NC02LjItNzAuNTQtNDAuMzQtNzAuNTQtOTAuMDZzMjIuOS04My44NCw3MC41NC05MC4wNCI+PC9wYXRoPgogICAgICAgIDxwb2x5Z29uIHBvaW50cz0iMjMyNS41NCA0LjMyIDIzMjUuNTQgMjcwLjQyIDI1MTkuNCAyNzAuNDIgMjUxOS40IDI0NS44OCAyMzUwLjEgMjQ1Ljg4IDIzNTAuMSAxNDkuNjggMjUxOS40IDE0OS42OCAyNTE5LjQgMTI1LjEgMjM1MC4xIDEyNS4xIDIzNTAuMSAyOC45IDI1MTkuNCAyOC45IDI1MTkuNCA0LjMyIDIzMjUuNTQgNC4zMiI+PC9wb2x5Z29uPgogICAgICAgIDxwYXRoIGQ9Ik0xODc5LjMsNDcxYzAsNTUuMy00NC44MiwxMDAuMTItMTAwLjEyLDEwMC4xMmgtNzkuODJ2LTIxNi45OGg3OS44MmM1NS4yOCwwLDEwMC4xMiw0NC44MiwxMDAuMTIsMTAwLjEydjE2Ljc2LS4wMlpNMTc4MS4xOCwzMjkuNTZoLTEwNi40djI2Ni4xMmgxMDYuNGM2OS4wNCwwLDEyNS4wMi01NS45OCwxMjUuMDItMTI1LjAydi0xNi4wNmMwLTY5LjA0LTU1Ljk4LTEyNS4wMi0xMjUuMDItMTI1LjAyIj48L3BhdGg+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSIxOTMwLjIgMzI5LjU2IDE5MzAuMiA1OTUuMzggMjEyNC4wNiA1OTUuMzggMjEyNC4wNiA1NzAuNzggMTk1NC43OCA1NzAuNzggMTk1NC43OCA0NzQuOSAyMTI0LjA2IDQ3NC45IDIxMjQuMDYgNDUwLjM0IDE5NTQuNzggNDUwLjM0IDE5NTQuNzggMzU0LjE0IDIxMjQuMDYgMzU0LjE0IDIxMjQuMDYgMzI5LjU2IDE5MzAuMiAzMjkuNTYiPjwvcG9seWdvbj4KICAgICAgICA8cGF0aCBkPSJNMzAyNi45MiwxMTMuMWMtMzkuMzItOS45OC02MS43Mi0xMy40Mi02Ny4wNC0zMC43LTUuODQtMTkuMDQsMTQuNDgtMzUuOSwzNy4wOC0zNS45LDIxLjM0LDAsNDYuNzQtMi43LDYxLjcyLDkuMjQsMTUsMTEuOTQsMTguMDQsMjcuNDIsMTguMDQsMzQuNTRoNDcuNzZzMS44NC04OS4yOC0xMTIuNjItODkuMjhjLTg5LjU4LDAtOTcuNTQsNjAuNjYtOTguNjgsNzEuMTgtLjY4LDYuNDgtMy4wNiwyNi4yMiwxMi43Niw0NC44OCwxMi42LDE0Ljg0LDM2LjMsMjguMjQsODcuNDgsMzkuNCwzOS4zMiw5Ljk4LDYzLjMsMTUuNjYsNjguNiwzMi45NCw1Ljg0LDE5LjA0LTE3LjI2LDM2Ljc4LTM5Ljc4LDM4LjctMjMuMTgsMS45Ni01My44Ni41OC03MS42OC0xMi42Ni0xNS4zOC0xMS40NC0xNy45LTI4Ljc0LTE3LjktMzcuMmgtNDguNTRzNC43Miw5Ni44MiwxMTMuODIsOTYuODJjMTcuNSwwLDM1LjItMS42Miw1Mi4wNC02LjYyLDExLjY4LTMuNDYsMjIuOTYtOC42NCwzMi41OC0xNi4xOCw3LjEtNS41OCwxMy4xOC0xMi40MiwxNy43LTIwLjI0LDguNjYtMTUuMDIsMTEuMjQtMzMuNTYsOC4zOC01MC41NC0uODItNC44OC0yLjE0LTkuMzYtNC4xNi0xMy44NC04Ljg0LTE5LjQyLTMyLjUyLTQwLjY0LTk3LjU0LTU0LjU2Ij48L3BhdGg+CiAgICAgICAgPHBhdGggZD0iTTM4MjUuMTQsNDM3Ljc4Yy0zOS4zMi05Ljk4LTYxLjcyLTEzLjQyLTY3LjAyLTMwLjctNS44NC0xOS4wNCwxNC40Ni0zNS45LDM3LjA4LTM1LjksMjEuMzIsMCw0Ni43Mi0yLjcsNjEuNyw5LjI0LDE1LDExLjk0LDE4LjA0LDI3LjQyLDE4LjA0LDM0LjU0aDQ3Ljc2czEuODQtODkuMjgtMTEyLjYyLTg5LjI4Yy04OS41OCwwLTk3LjU0LDYwLjY2LTk4LjY2LDcxLjE4LS43LDYuNDgtMy4wOCwyNi4yMiwxMi43Niw0NC44OCwxMi42LDE0Ljg0LDM2LjMyLDI4LjI0LDg3LjQ4LDM5LjQsMzkuMzIsOS45OCw2My4zMiwxNS42Niw2OC42LDMyLjk0LDUuODQsMTkuMDQtMTcuMjYsMzYuNzgtMzkuNzYsMzguNjgtMjMuMiwxLjk4LTUzLjg2LjYtNzEuNy0xMi42NC0xNS4zOC0xMS40NC0xNy45LTI4Ljc0LTE3LjktMzcuMmgtNDguNTRzNC43Miw5Ni44MiwxMTMuODIsOTYuODJjMTcuNSwwLDM1LjItMS42Miw1Mi4wNC02LjYyLDExLjY4LTMuNDYsMjIuOTYtOC42NCwzMi41OC0xNi4xOCw3LjEtNS41OCwxMy4xOC0xMi40MiwxNy43LTIwLjI0LDguNjYtMTUuMDIsMTEuMjQtMzMuNTYsOC4zOC01MC41NC0uODItNC44OC0yLjE0LTkuMzYtNC4xNi0xMy44NC04Ljg0LTE5LjQyLTMyLjUyLTQwLjY0LTk3LjU0LTU0LjU2Ij48L3BhdGg+CiAgICAgIDwvZz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" alt="Instituto de Diseño de Caracas" style="height:30px;width:auto;display:block"></a>
-<div class="nav-links">
-<a class="lnk" href="#programas">Programas</a>
-<a class="lnk" href="#preguntas">Preguntas</a>
-</div>
+  
+  <!-- VARIABLES MODIFICADAS AQUÍ -->
+  <div class="nav-links">
+    <a id="btn-programas" class="lnk" href="#programas">Programas</a>
+    <a id="btn-preguntas" class="lnk" href="#preguntas">Preguntas</a>
+  </div>
+  
 </nav>
 </header>
+
+<!-- Resto del contenido de tu página... -->
+
 
 <main>
 <section id="inicio" class="wrap hero">
 <p class="mono">Encuesta de feedback docente · Anónima</p>
 <h1>Tu feedback también <span class="hl">diseña el&nbsp;instituto</span></h1>
 <p class="lead">En el IDC el diseño se aprende haciendo, y también escuchando. Cuéntale a tu profesor qué te funciona en clase y qué podría mejorar. Toma pocos minutos y tus respuestas son totalmente&nbsp;anónimas.</p>
+
+
+<!--<nav class="wrap" aria-label="Navegación principal">
+
+<div class="nav-links">
+  <a id="btn-programas" class="lnk" href="#programas">Programas</a>
+  <a id="btn-preguntas" class="lnk" href="#preguntas">Preguntas</a>
+</div>
+</nav>
+
+
+
+
+-->
+
+<div class="nav-links">
+    <a id="btn-programas" class="lnk" href="#programas">Programas</a>
+    <a id="btn-preguntas" class="lnk" href="#preguntas">Preguntas</a>
+  </div>
+
+
 </section>
 
 <section id="programas">
 <div class="wrap prog">
 <div class="list">
+<div class="tip">
+<p class="mono" style="font-size:12px">Consejo</p>
+<p class="txt">Describe situaciones, no personas. «Las correcciones llegan tarde y no sé cómo avanzar» ayuda más que «no me gusta la clase». Un buen feedback es honesto, específico y&nbsp;respetuoso.</p>
+</div>
 <a class="card" href="https://docs.google.com/forms/d/166CcLY7DhLf04XgagXQqWAbziiMg2gQu630pQQLPTQA/viewform" target="_blank" rel="noopener">
 <div class="info"><span class="dot b" aria-hidden="true" style="background:#FFFE00"></span><span class="name">Ciclo Básico I</span><span class="sub">1er semestre, todos los&nbsp;programas</span></div>
 <span class="go">Abrir formulario →</span>
@@ -95,30 +162,27 @@ footer a{font-family:'Martian Mono',monospace;font-size:13px}
 </div>
 <div class="list">
 <a class="card" href="https://docs.google.com/forms/d/1_PM33RrRjRb8zke3A1DNViXKpmgm1wzV2ULtglnM2gs/viewform" target="_blank" rel="noopener">
-<div class="info"><span class="dot" aria-hidden="true" style="background:#EA0029"></span><span class="name">Diseño Gráfico</span><span class="sub">De 3er semestre a Proyecto de&nbsp;Grado</span></div>
+<div class="info"><span class="dot" aria-hidden="true" style="background:#EA0029"></span><span class="name">Diseño Gráfico</span><span class="sub">De 3er Semestre a 6to Semestre</span></div>
 <span class="go">Abrir formulario →</span>
 </a>
 <a class="card" href="https://docs.google.com/forms/d/11DshKKks-umHPcLaHbqej9ki_Z3eHqFTQeasJCD9yAY/viewform" target="_blank" rel="noopener">
-<div class="info"><span class="dot" aria-hidden="true" style="background:#009ADE"></span><span class="name">Diseño Industrial</span><span class="sub">De 3er semestre a Proyecto de&nbsp;Grado</span></div>
+<div class="info"><span class="dot" aria-hidden="true" style="background:#009ADE"></span><span class="name">Diseño Industrial</span><span class="sub">De 3er Semestre a 6to Semestre</span></div>
 <span class="go">Abrir formulario →</span>
 </a>
 <a class="card" href="https://docs.google.com/forms/d/1R3PtDQ-Y7NEw3SMrsthamJekYxNHKuBD4qc0YgT9WNo/viewform" target="_blank" rel="noopener">
-<div class="info"><span class="dot b" aria-hidden="true" style="background:#D2EA8E"></span><span class="name">Diseño de Interiores</span><span class="sub">De 3er semestre a Proyecto de&nbsp;Grado</span></div>
+<div class="info"><span class="dot b" aria-hidden="true" style="background:#D2EA8E"></span><span class="name">Diseño de Interiores</span><span class="sub">De 3er Semestre a 6to Semestre</span></div>
 <span class="go">Abrir formulario →</span>
 </a>
 <a class="card" href="https://docs.google.com/forms/d/1SgYBZ-ZDY4nN8VrKaKqiZ636s34VA11NyaFktppQRqI/viewform" target="_blank" rel="noopener">
-<div class="info"><span class="dot" aria-hidden="true" style="background:#F45197"></span><span class="name">Diseño de Moda</span><span class="sub">De 3er semestre a Proyecto de&nbsp;Grado</span></div>
+<div class="info"><span class="dot" aria-hidden="true" style="background:#F45197"></span><span class="name">Diseño de Moda</span><span class="sub">De 3er Semestre a 6to Semestre</span></div>
 <span class="go">Abrir formulario →</span>
 </a>
 <a class="card" href="https://docs.google.com/forms/d/1BRFalz9-aAADyPyLzn9YUIB3QnfkKUjUHgeNdLJRnb4/viewform" target="_blank" rel="noopener">
-<div class="info"><span class="dot" aria-hidden="true" style="background:#FF8A00"></span><span class="name">Ilustración</span><span class="sub">De 3er semestre a Proyecto de&nbsp;Grado</span></div>
+<div class="info"><span class="dot" aria-hidden="true" style="background:#FF8A00"></span><span class="name">Ilustración</span><span class="sub">De 3er Semestre a 6to Semestre</span></div>
 <span class="go">Abrir formulario →</span>
 </a>
 </div>
-<div class="tip">
-<p class="mono" style="font-size:12px">Consejo</p>
-<p class="txt">Describe situaciones, no personas. «Las correcciones llegan tarde y no sé cómo avanzar» ayuda más que «no me gusta la clase». Un buen feedback es honesto, específico y&nbsp;respetuoso.</p>
-</div>
+
 </div>
 </section>
 
@@ -130,7 +194,7 @@ footer a{font-family:'Martian Mono',monospace;font-size:13px}
 <div>
 <details>
 <summary>¿De verdad es anónima?</summary>
-<p>Tus datos solo pueden ser vistos por Coordinación General Académica y no se comparten con nadie&nbsp;más.</p>
+<p>tu información es completamente anónima y tus respuestas se toman de manera generalizada.</p>
 </details>
 <!--
 <details>
@@ -143,7 +207,7 @@ footer a{font-family:'Martian Mono',monospace;font-size:13px}
 </details>
 <details>
 <summary>¿Qué pasa con mis respuestas?</summary>
-<p>Cada profesor recibe un resumen de su feedback, y la coordinación de cada carrera revisa los resultados por grupo para planificar mejoras en el próximo&nbsp;periodo.</p>
+<p>Cada coordinación recibirá un resumen generalizado de las respuestas, a partir del cual dará el feedback a los profesores y así podrán planificar mejoras para el próximo semestre.</p>
 </details>
 </div>
 </section>
